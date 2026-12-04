@@ -44,26 +44,26 @@ INK, INK_ON_DARK, MUTED = "#1f1f1f", "#ffffff", "#5c5c5c"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8.5})
 fig, axes = plt.subplots(2, 2, figsize=(6.8, 5.6))
 for ax, (title, P, N, fn, fp) in zip(axes.flat, exps):
-    cells = [[(P - fn, P, "found"), (fn, P, "missed")],
-             [(fp, N, "false positive"), (N - fp, N, "correctly\nset aside")]]
+    cells = [[(P - fn, P, "true positive"), (fn, P, "false negative\n(missed)")],
+             [(fp, N, "false positive"), (N - fp, N, "true negative")]]
     for i, row in enumerate(cells):
         for j, (k, tot, lab) in enumerate(row):
             share = k / tot
             ax.add_patch(Rectangle((j, 1 - i), 1, 1, facecolor=ramp(share), edgecolor="white", linewidth=2))
             ink = INK_ON_DARK if share > 0.55 else INK
             ax.text(j + 0.5, 1 - i + 0.64, f"{k:,}", ha="center", va="center", fontsize=12, fontweight="bold", color=ink)
-            ax.text(j + 0.5, 1 - i + 0.30, f"{lab}\n{100 * share:.1f}%", ha="center", va="center", fontsize=7.5,
+            ax.text(j + 0.5, 1 - i + 0.28, f"{lab}\n{100 * share:.1f}%", ha="center", va="center", fontsize=7.5,
                     color=ink, linespacing=1.15)
     # the costly cell: a thin dark outline, so it is marked without relying on color
     ax.add_patch(Rectangle((1.03, 1.03), 0.94, 0.94, fill=False, edgecolor=INK, linewidth=1.2, linestyle=(0, (3, 2))))
     ax.set_xlim(0, 2); ax.set_ylim(0, 2); ax.set_aspect("equal")
-    ax.set_xticks([0.5, 1.5]); ax.set_xticklabels(["Flagged\n(expert reads)", "Set aside"])
-    ax.set_yticks([1.5, 0.5]); ax.set_yticklabels([f"Biomarker\n({P:,})", f"Not a\nbiomarker\n({N:,})"])
+    ax.set_xticks([0.5, 1.5]); ax.set_xticklabels(["Predicted\nbiomarker", "Predicted not\na biomarker"])
+    ax.set_yticks([1.5, 0.5]); ax.set_yticklabels([f"Actual\nbiomarker\n({P:,})", f"Actual not\na biomarker\n({N:,})"])
     ax.tick_params(length=0, colors=INK); ax.xaxis.set_ticks_position("top")
     for s in ax.spines.values(): s.set_visible(False)
     ax.set_title(title, fontsize=8.5, color=INK, pad=34, loc="left", fontweight="bold")
-fig.text(0.5, 0.01, "Rows: expert label (number of lines). Columns: what BiomedBERT-large did. Percentages are of the row.\n"
-         "Dashed outline: missed biomarkers, the costly error.", ha="center", fontsize=7, color=MUTED, linespacing=1.4)
+fig.text(0.5, 0.01, "Actual = expert label (number of lines); predicted = BiomedBERT-large. Percentages are of the row.\n"
+         "Predicted biomarkers go to the expert. Dashed outline: false negatives, biomarkers the expert never sees.", ha="center", fontsize=7, color=MUTED, linespacing=1.4)
 fig.tight_layout(rect=(0, 0.05, 1, 1), h_pad=1.2, w_pad=1.5)
 fig.savefig(OUT / "confusion_matrices.pdf"); fig.savefig(OUT / "confusion_matrices.png", dpi=300)
 print(f"written {OUT / 'confusion_matrices.pdf'}")
