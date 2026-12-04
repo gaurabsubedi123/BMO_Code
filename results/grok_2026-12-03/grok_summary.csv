@@ -1,0 +1,3 @@
+system,model,test_fn,test_fp,test_flagged,test_unparsed,all_fn,all_fp,all_unparsed,run_agreement
+Grok 4.20,grok-4.20-0309-non-reasoning,3,0,106,0,36,28,0,0.9970674486803519
+"Grok 4.7, reasoning",grok-4.7,10,0,99,0,75,15,0,1.0

@@ -34,3 +34,8 @@ The annotation export itself is not public and is not in this repository.
     the results with the outcome-trained models on the same lines (Supplementary Table S8).
 11. `train_final_combined.py RUN_DIR NEW_TRIALS_DIR OUTDIR` trains the released model (BiomedBERT-large on all 1,559
     training outcomes and 5,987 eligibility lines) and tests it on the 341 held-out outcomes (0 missed, 1 false positive).
+12. `../../analysis/grok_runs.py run` runs Grok 4.20 and Grok 4.7 (paid xAI API; key from `XAI_API_KEY` or
+    `~/.xai_key`, spending capped by `BMO_BUDGET_USD`) on all 1,900 annotated outcomes, a second pass over the held-out
+    records, and the newer-trial outcome lines; `grok_runs.py score` writes the summary and the held-out predictions.
+    `compare_2025_definition_50.py NEW_TRIALS_DIR claude_replies.jsonl grok_replies.jsonl` repeats step 9 with the
+    Grok models (18 comparisons), and `../../analysis/supplement_50.py` the held-out analysis over all 50 systems.
